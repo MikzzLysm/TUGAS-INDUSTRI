@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menghitung Pembelian Produk</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .form-box, .output-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #007BFF;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .status-proses {
+            color: orange;
+            font-weight: bold;
+        }
+        .status-bayar {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Program Menghitung Pembelian Produk</h2>
+    <div class="container">
+        <!-- Form Input -->
+        <div class="form-box">
+            <label>Nama Barang:</label>
+            <input type="text" id="namaBarang">
+
+            <label>Kode Barang:</label>
+            <input type="text" id="kodeBarang">
+
+            <label>Kategori:</label>
+            <input type="text" id="kategori">
+
+            <label>Harga Barang:</label>
+            <input type="number" id="hargaBarang">
+
+            <label>Jumlah Barang:</label>
+            <input type="number" id="jumlahBarang">
+
+            <label>Status:</label>
+            <select id="status">
+                <option value="Proses">Proses</option>
+                <option value="Sudah Bayar">Sudah Bayar</option>
+            </select>
+
+            <button onclick="hitungPembelian()">Hitung</button>
+        </div>
+
+        <!-- Output -->
+        <div class="output-box">
+            <h3>Output:</h3>
+            <p><strong>Nama Barang:</strong> <span id="outNama"></span></p>
+            <p><strong>Kode Barang:</strong> <span id="outKode"></span></p>
+            <p><strong>Kategori:</strong> <span id="outKategori"></span></p>
+            <p><strong>Harga Barang:</strong> <span id="outHarga"></span></p>
+            <p><strong>Jumlah Barang:</strong> <span id="outJumlah"></span></p>
+            <p><strong>Total Harga:</strong> <span id="outTotal"></span></p>
+            <p><strong>Diskon:</strong> <span id="outDiskon"></span></p>
+            <p><strong>Harga Setelah Diskon:</strong> <span id="outSetelahDiskon"></span></p>
+            <p><strong>Status:</strong> <span id="outStatus"></span></p>
+        </div>
+    </div>
+
+    <script>
+        function hitungPembelian() {
+            // Ambil input
+            let nama = document.getElementById("namaBarang").value;
+            let kode = document.getElementById("kodeBarang").value;
+            let kategori = document.getElementById("kategori").value;
+            let harga = parseInt(document.getElementById("hargaBarang").value);
+            let jumlah = parseInt(document.getElementById("jumlahBarang").value);
+            let status = document.getElementById("status").value;
+
+            // Hitung total harga
+            let total = harga * jumlah;
+
+            // Hitung diskon
+            let diskon = 0;
+            if (harga >= 10000000) {
+                diskon = 500000 * jumlah;
+            }
+
+            // Harga setelah diskon
+            let hargaSetelahDiskon = total - diskon;
+
+            // Tampilkan output
+            document.getElementById("outNama").innerText = nama;
+            document.getElementById("outKode").innerText = kode;
+            document.getElementById("outKategori").innerText = kategori;
+            document.getElementById("outHarga").innerText = formatRupiah(harga);
+            document.getElementById("outJumlah").innerText = jumlah;
+            document.getElementById("outTotal").innerText = formatRupiah(total);
+            document.getElementById("outDiskon").innerText = formatRupiah(diskon);
+            document.getElementById("outSetelahDiskon").innerText = formatRupiah(hargaSetelahDiskon);
+
+            // Status warna
+            let statusElement = document.getElementById("outStatus");
+            statusElement.innerText = status;
+            if (status === "Proses") {
+                statusElement.className = "status-proses";
+            } else {
+                statusElement.className = "status-bayar";
+            }
+        }
+
+        // Format angka jadi Rupiah
+        function formatRupiah(angka) {
+            return "Rp " + angka.toLocaleString("id-ID");
+        }
+    </script>
+
+</body>
+</html>

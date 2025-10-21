@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Batu Gunting Kertas</title>
+</head>
+<body>
+    <h1>Game Suit</h1>
+
+    <select id="playerChoice">
+        <option value="batu">Batu</option>
+        <option value="gunting">Gunting</option>
+        <option value="kertas">Kertas</option>
+    </select>
+
+    <button onclick="playGame()">Main!</button>
+
+    <p id="result"></p>
+
+    <script>
+        function playGame() {
+            const choices = ["batu", "gunting", "kertas"];
+            const playerChoice = document.getElementById('playerChoice').value;
+            const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+            let result = '';
+
+            if (playerChoice === computerChoice) {
+                result = `Seri! Kamu dan komputer memilih ${playerChoice}`;
+            } else if (
+                (playerChoice === "batu" && computerChoice === "gunting") ||
+                (playerChoice === "gunting" && computerChoice === "kertas") ||
+                (playerChoice === "kertas" && computerChoice === "batu")
+            ) {
+                result = `Menang! Kamu pilih ${playerChoice}, komputer pilih ${computerChoice}`;
+            } else {
+                result = `Kalah! Kamu pilih ${playerChoice}, komputer pilih ${computerChoice}`;
+            }
+
+            document.getElementById('result').innerText = result;
+        }
+    </script>
+</body>
+</html>

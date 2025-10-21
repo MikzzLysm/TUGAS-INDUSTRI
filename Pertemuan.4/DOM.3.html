@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulasi DOM</title>
+</head>
+<body>
+    <h2>daftar buku :</h2>
+    <ul id="list">
+        <li>Buku bahasa inggris</li>
+        <li>Buku matematika</li>
+        <li>Buku sains</li>
+    </ul>
+
+    <button onclick="hapusBuku()">Hapus Buku Terakhir</button>
+    <input type="text" id="inputBuku">
+    <button onclick="tambahBuku()">Tambah Buku</button>
+
+    <script>
+        function tambahBuku() {
+            const nextBuku = document.createElement("li");
+            nextBuku.textContent = document.getElementById("inputBuku").value;
+            document.getElementById("list").appendChild(nextBuku);
+        }
+        function hapusBuku() {
+            const list = document.getElementById("list");
+            if (list.lastChild) {
+                list.removeChild(list.lastChild);
+            }
+        }
+    </script>
+</body>
+</html>

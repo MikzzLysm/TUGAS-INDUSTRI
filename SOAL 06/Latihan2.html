@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Cek Angka</title>
+</head>
+<body>
+
+<h2>Daftar kategori bilangan</h2>
+<div id="output"></div>
+
+<script>
+    let output = document.getElementById("output");
+
+    for (let i = 1; i <= 20; i++) {
+        let jenis = "";
+
+        if (i % 2 === 0) {
+            jenis += "Genap";
+        } else {
+            jenis += "Ganjil";
+        }
+
+        if (i % 4 === 0) {
+            jenis += " & Kelipatan 4";
+        }
+
+        output.innerHTML += i + " adalah " + jenis + "<br>";
+    }
+</script>
+
+</body>
+</html>
